@@ -3,24 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>$title</title>
   <style>
-    body { font-family: sans-serif; margin: 20px 10px; padding: 0; }
+    :root {
+      --bg: #ffffff; --fg: #1a1a1a; --muted: #666666; --link: #0066cc;
+      --error: #b00020; --warning: #8a5a00; --notice: #555555;
+      --rule-strong: #dddddd; --rule: #eeeeee; --input-border: #cccccc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161b22; --fg: #e6edf3; --muted: #9da7b3; --link: #6cb6ff;
+        --error: #ff7b72; --warning: #e3b341; --notice: #b1bac4;
+        --rule-strong: #3d444d; --rule: #2a3038; --input-border: #4a525c;
+      }
+    }
+    body { font-family: sans-serif; margin: 20px 10px; padding: 0; background: var(--bg); color: var(--fg); }
     h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
     h2 { font-size: 1.15rem; margin-top: 2rem; }
-    p.meta { color: #666; font-size: 0.85rem; margin-bottom: 1.5rem; }
+    p.meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
     nav a { margin-right: 1rem; }
-    input.filter { width: 100%; box-sizing: border-box; padding: 8px 12px; font: inherit; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 4px; }
+    input.filter { width: 100%; box-sizing: border-box; padding: 8px 12px; font: inherit; margin-bottom: 1rem; border: 1px solid var(--input-border); border-radius: 4px; background: var(--bg); color: var(--fg); }
     table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
-    th { text-align: left; border-bottom: 2px solid #ddd; padding: 8px 12px; }
+    th { text-align: left; border-bottom: 2px solid var(--rule-strong); padding: 8px 12px; }
     th button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; color: inherit; }
-    td { padding: 8px 12px; border-bottom: 1px solid #eee; vertical-align: top; word-break: break-word; }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; word-break: break-word; }
     td.num { text-align: right; white-space: nowrap; }
-    .error { color: #b00020; font-weight: 600; }
-    .warning { color: #8a5a00; font-weight: 600; }
-    .notice { color: #555; }
+    .error { color: var(--error); font-weight: 600; }
+    .warning { color: var(--warning); font-weight: 600; }
+    .notice { color: var(--notice); }
     details summary { cursor: pointer; font-weight: 600; margin: 1rem 0; }
-    a { color: #0066cc; text-decoration: none; }
+    a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
   </style>
 </head>
