@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -64,3 +65,39 @@ def test_broken_links_lists_url_and_status(tmp_path: Path):
 def test_index_separates_not_enforced(tmp_path: Path):
     text = (build(tmp_path) / "index.html").read_text(encoding="utf-8")
     assert "Not enforced" in text and "Resources/X/a.fmw" in text
+
+
+def test_pages_follow_os_color_scheme(tmp_path: Path):
+    out = build(tmp_path)
+    for name in ("index.html", "broken-links.html"):
+        text = (out / name).read_text(encoding="utf-8")
+        assert '<meta name="color-scheme" content="light dark">' in text, name
+        assert "@media (prefers-color-scheme: dark)" in text, name
+        assert "background: var(--bg)" in text, name
+
+
+def _theme_colors(text: str) -> tuple[dict[str, str], dict[str, str]]:
+    light_part, dark_part = text.split("@media (prefers-color-scheme: dark)", 1)
+    pattern = re.compile(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})")
+    return dict(pattern.findall(light_part)), dict(pattern.findall(dark_part.split("}", 1)[0] + "}"))
+
+
+def _luminance(hex_color: str) -> float:
+    def channel(c: int) -> float:
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (channel(int(hex_color[i:i + 2], 16)) for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(fg: str, bg: str) -> float:
+    hi, lo = sorted((_luminance(fg), _luminance(bg)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_text_colors_meet_wcag_aa_in_both_themes(tmp_path: Path):
+    text = (build(tmp_path) / "index.html").read_text(encoding="utf-8")
+    for theme in _theme_colors(text):
+        for token in ("fg", "muted", "link", "error", "warning", "notice"):
+            ratio = contrast(theme[token], theme["bg"])
+            assert ratio >= 4.5, (token, theme[token], theme["bg"], round(ratio, 2))
