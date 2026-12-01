@@ -44,7 +44,7 @@ Unless otherwise stated, the data used here originates from open data made avail
 
 Forward Sortation Areas: Statistics Canada, 2011 Census Digital Boundary Files, 2013. Reproduced and distributed on an "as is" basis with the permission of Statistics Canada. © This data includes information copied with permission from Canada Post Corporation
 
-Digital Elevation Model: GeoBase®
+Digital Elevation Model: Province of British Columbia (GeoBC), Canadian Digital Elevation Data, map sheet 092G06, distributed through GeoBase®. Contains information licensed under the Open Government Licence – British Columbia
 
 Fire Hall Data: Some attribute data adapted from content © 2013 by Wikipedia (http://en.wikipedia.org/wiki/Vancouver_Fire_and_Rescue_Services), used under a Creative Commons Attribution-ShareAlike license
 
