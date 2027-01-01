@@ -1,0 +1,24 @@
+<p><label for="tableSearch">Search the table:</label>
+<input type="text" id="tableSearch" placeholder="Type to filter">
+<span id="matchCount"></span></p>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("tableSearch");
+  var count = document.getElementById("matchCount");
+  var table = box.closest("body").querySelector("table");
+  var rows = table.querySelectorAll("tr");
+  function filterRows() {
+    var matches = 0;
+    rows.forEach(function (row) {
+      var cells = row.querySelectorAll("td");
+      if (cells.length === 0) { return; }
+      var show = row.textContent.toLowerCase().includes(box.value.toLowerCase());
+      row.style.display = show ? "" : "none";
+      if (show) { matches = matches + 1; }
+    });
+    count.textContent = matches + " listings";
+  }
+  box.addEventListener("input", filterRows);
+  filterRows();
+});
+</script>

@@ -52,6 +52,8 @@ Stanley Park GPS Trail: Used with kind permission of VancouverTrails.com. See ht
 
 OpenStreetMap Datasets: © OpenStreetMap contributors. See http://www.openstreetmap.org/copyright
 
+Build HTML Reports attractions (Resources/BuildHTMLReports/attractions.csv): Contains information licensed under the Open Government License – Destination BC. See https://www.destinationbc.ca/content/uploads/2019/04/OGL-DestinationBC.pdf. Five columns and 14 listings were removed from the original.
+
 Contains information licensed under the Open Government Licence – British Columbia. See https://www2.gov.bc.ca/gov/content/data/open-data/open-government-license-bc
 
 ## Copyright
